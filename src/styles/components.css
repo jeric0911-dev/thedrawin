@@ -1,0 +1,272 @@
+/* Premium component styles with Apple-inspired design */
+@layer utilities {
+  /* Premium card components with 24px rounded corners and soft shadows */
+  .luxury-card {
+    background: #1F1D36;
+    border-radius: 24px;
+    box-shadow: 
+      0 4px 8px rgba(255, 255, 255, 0.05),
+      0 1px 2px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    position: relative;
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    padding: 16px 24px;
+    border: 0;
+  }
+  
+  .luxury-card:hover {
+    transform: translateY(-2px) scale(1.002);
+    box-shadow: 
+      0 8px 16px rgba(255, 255, 255, 0.08),
+      0 2px 4px rgba(0, 0, 0, 0.12),
+      0 0 0 1px rgba(243, 156, 10, 0.08);
+  }
+  
+  /* Glassmorphism cards for special states */
+  .glass-card {
+    background: rgba(31, 29, 54, 0.8);
+    border-radius: 24px;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 
+      0 8px 32px rgba(0, 0, 0, 0.24),
+      inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    position: relative;
+    padding: 16px 24px;
+    border: 0;
+  }
+
+  /* Premium button system with fully rounded pill shapes */
+  .luxury-button,
+  .premium-outline-button,
+  .secondary-button {
+    min-height: 44px !important; /* enforce consistent button height */
+    padding-top: 12px !important;
+    padding-bottom: 12px !important;
+    font-size: 16px !important;
+    line-height: 1.2 !important;
+    border-radius: 999px;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .luxury-button {
+    background: #F39C0A;
+    color: #0D0D0D;
+    font-weight: 600;
+    transition: all 0.2s ease-out;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(243, 156, 10, 0.3);
+    font-size: 16px;
+    letter-spacing: -0.01em;
+    padding-left: 24px;
+    padding-right: 24px;
+    border: 0;
+    cursor: pointer;
+  }
+  
+  .luxury-button:hover {
+    background: #FABE3C;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(243, 156, 10, 0.4);
+  }
+  
+  .luxury-button:active {
+    transform: scale(0.95);
+  }
+  
+  .luxury-button:disabled {
+    background: #55596E;
+    color: #888888;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+  
+  /* Premium outline button */
+  .premium-outline-button {
+    border: 2px solid #F39C0A;
+    color: #F39C0A;
+    background: transparent;
+    font-weight: 600;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.2s ease-out;
+    box-shadow: 0 2px 8px rgba(243, 156, 10, 0.2);
+    font-size: 16px;
+    letter-spacing: -0.01em;
+    padding-left: 24px;
+    padding-right: 24px;
+    border-radius: 999px;
+    background-clip: padding-box;
+    cursor: pointer;
+  }
+  
+  .premium-outline-button:hover {
+    border-color: #FABE3C;
+    background: rgba(243, 156, 10, 0.15);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(243, 156, 10, 0.3);
+  }
+
+  .premium-outline-button:active {
+    transform: scale(0.95);
+  }
+
+  /* Secondary button */
+  .secondary-button {
+    background: #1F1D36;
+    color: #FFFFFF;
+    font-weight: 500;
+    transition: all 0.2s ease-out;
+    border-radius: 999px;
+    backdrop-filter: blur(10px);
+    min-height: 44px;
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+    border: 0;
+    cursor: pointer;
+  }
+
+  .secondary-button:hover {
+    background: #55596E;
+  }
+
+  .secondary-button:active {
+    transform: scale(0.95);
+  }
+
+  /* Premium input fields with rounded corners */
+  .apple-input {
+    background: #1F1D36;
+    border: 1px solid #55596E;
+    color: #FFFFFF;
+    transition: all 0.2s ease-out;
+    border-radius: 24px;
+    font-size: 16px;
+    line-height: 1.4;
+    min-height: 48px;
+    padding: 12px 20px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .apple-input::placeholder {
+    color: #CCCCCC;
+  }
+
+  .apple-input:hover {
+    border-color: rgba(85, 89, 110, 0.8);
+  }
+
+  .apple-input:focus {
+    outline: none;
+    border-color: rgba(243, 156, 10, 0.5);
+    background: #1F1D36;
+    box-shadow: 
+      0 0 0 3px rgba(243, 156, 10, 0.1),
+      0 1px 3px rgba(0, 0, 0, 0.1);
+  }
+
+  /* Premium gradient backgrounds */
+  .premium-gradient {
+    background: linear-gradient(135deg, #1F1D36 0%, #0D0D0D 100%);
+  }
+  
+  .premium-gradient-header {
+    background: linear-gradient(180deg, #1F1D36 0%, #0D0D0D 100%);
+  }
+
+  /* Transaction cards with color-coded amounts */
+  .transaction-gain {
+    color: #19C37D;
+  }
+  
+  .transaction-spend {
+    color: #FF4C4C;
+  }
+
+  /* Bottom tab bar styling */
+  .bottom-tab-bar {
+    background: #1F1D36;
+    border-radius: 24px 24px 0 0;
+    box-shadow: 
+      0 -4px 8px rgba(255, 255, 255, 0.05),
+      0 -1px 2px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+  
+  /* Active tab styling */
+  .tab-active {
+    color: #FFFFFF;
+  }
+  
+  .tab-inactive {
+    color: #CCCCCC;
+  }
+  
+  /* Notification badge */
+  .notification-badge {
+    background: #F39C0A;
+    border-radius: 999px;
+  }
+
+  /* Modal backdrop */
+  .modal-backdrop {
+    background: rgba(13, 13, 13, 0.8);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  /* Success state styling */
+  .success-state {
+    background: rgba(25, 195, 125, 0.1);
+    color: #19C37D;
+    border: 1px solid rgba(25, 195, 125, 0.2);
+    border-radius: 24px;
+  }
+  
+  /* Error state styling */
+  .error-state {
+    background: rgba(255, 76, 76, 0.1);
+    color: #FF4C4C;
+    border: 1px solid rgba(255, 76, 76, 0.2);
+    border-radius: 24px;
+  }
+
+  /* Premium shadow system */
+  .shadow-premium {
+    box-shadow: 
+      0 4px 8px rgba(255, 255, 255, 0.05),
+      0 1px 2px rgba(0, 0, 0, 0.1);
+  }
+  
+  .shadow-premium-lg {
+    box-shadow: 
+      0 8px 16px rgba(255, 255, 255, 0.08),
+      0 2px 4px rgba(0, 0, 0, 0.12);
+  }
+
+  /* Profile banner with floating avatar */
+  .profile-banner {
+    background: linear-gradient(135deg, #1F1D36 0%, #0D0D0D 100%);
+    border-radius: 24px 24px 0 0;
+    position: relative;
+    min-height: 120px;
+  }
+  
+  .profile-avatar-float {
+    position: absolute;
+    bottom: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 4px solid #1F1D36;
+    border-radius: 999px;
+    background: #1F1D36;
+  }
+}

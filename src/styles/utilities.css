@@ -1,0 +1,267 @@
+/* Premium utility classes following Apple's design principles */
+@layer utilities {
+
+  /* Typography utilities following the premium type scale */
+  .font-system {
+    font-family: 'Poppins', 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  }
+
+  /* Premium motion and interactions */
+  .hover-lift {
+    transition: transform 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-2px) scale(1.002);
+  }
+
+  /* Premium focus animations */
+  .focus-ring {
+    transition: all 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .focus-ring:focus-visible {
+    transform: scale(1.02);
+    box-shadow:
+      0 0 0 3px rgba(var(--primary), 0.2),
+      0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  /* Premium spacing system (Apple's guidelines) */
+  .spacing-xs {
+    padding: 4px;
+  }
+
+  .spacing-sm {
+    padding: 8px;
+  }
+
+  .spacing-md {
+    padding: 16px;
+  }
+
+  .spacing-lg {
+    padding: 24px;
+  }
+
+  .spacing-xl {
+    padding: 32px;
+  }
+
+  /* Touch targets - minimum 44x44px */
+  .touch-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .touch-target-large {
+    min-height: 48px;
+    min-width: 48px;
+  }
+
+  /* Premium status indicators */
+  .status-success {
+    @apply success-state px-3 py-2 text-sm font-medium;
+  }
+
+  .status-warning {
+    @apply bg-[rgb(var(--primary))]/10 text-[rgb(var(--primary))] border border-[rgb(var(--primary))]/20;
+    border-radius: 24px;
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  .status-error {
+    @apply error-state px-3 py-2 text-sm font-medium;
+  }
+
+  /* Premium loading states */
+  .loading-spinner {
+    @apply animate-spin rounded-full border-2 border-[rgb(var(--text-muted))];
+    @apply border-t-[rgb(var(--primary))];
+    width: 20px;
+    height: 20px;
+  }
+
+  .loading-spinner-lg {
+    @apply animate-spin rounded-full border-3 border-[rgb(var(--text-muted))];
+    @apply border-t-[rgb(var(--primary))];
+    width: 32px;
+    height: 32px;
+  }
+
+  /* Premium fade and slide animations */
+  .luxury-fade-in {
+    animation: luxurySlideUp 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .gold-shimmer {
+    background: linear-gradient(90deg,
+        transparent,
+        rgba(var(--primary), 0.3),
+        transparent);
+    background-size: 200% 100%;
+    animation: shimmer 2s ease-in-out infinite;
+  }
+
+  /* Page transition animations */
+  .page-slide-in {
+    animation: slideInFromRight 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .modal-scale-fade {
+    animation: modalScaleFade 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  /* Tab animation with sliding underline */
+  .tab-underline {
+    position: relative;
+  }
+
+  .tab-underline::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: rgb(var(--primary));
+    border-radius: 2px;
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+  }
+
+  .tab-underline.active::after {
+    transform: scaleX(1);
+  }
+}
+
+/* Premium keyframe definitions */
+@keyframes luxurySlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.99);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+  100% {
+    background-position: 200% 0;
+    opacity: 0;
+  }
+}
+
+@keyframes slideInFromRight {
+  0% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes modalScaleFade {
+  0% {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Accessibility and reduced motion */
+@media (prefers-reduced-motion: reduce) {
+
+  .luxury-fade-in,
+  .gold-shimmer,
+  .page-slide-in,
+  .slide-in-from-bottom,
+  .slide-in-from-top,
+  .slide-in-from-left,
+  .slide-in-from-right {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Dark theme typography overrides for visibility */
+@layer utilities {
+
+  /* Force white text on all elements that might have poor contrast */
+  .dark-theme-text,
+  [class*="text-gray"],
+  [class*="text-slate"],
+  [class*="text-neutral"] {
+    color: #FFFFFF !important;
+  }
+
+  /* Ensure proper visibility for common text elements */
+  p,
+  span,
+  div,
+  label,
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: #FFFFFF !important;
+  }
+
+  /* Exception for elements with explicit white backgrounds */
+  .bg-white p,
+  .bg-white span,
+  .bg-white div,
+  .bg-white label {
+    color: #000000 !important;
+  }
+
+  /* Ensure proper contrast for interactive elements */
+  button:not(.bg-white):not([class*="bg-gold"]) {
+    color: #FFFFFF !important;
+  }
+
+  /* Make sure icons are visible */
+  svg:not(.bg-white svg) {
+    color: #FFFFFF !important;
+  }
+}
+
+/* Premium selection colors */
+::selection {
+  background-color: rgba(var(--primary), 0.3);
+  color: rgb(var(--text-primary));
+}
+
+::-moz-selection {
+  background-color: rgba(var(--primary), 0.3);
+  color: rgb(var(--text-primary));
+}
